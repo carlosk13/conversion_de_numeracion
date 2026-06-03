@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Sistemas de Numeración</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Conversor de Sistemas de Numeración</h2>
+
+  <div class="seccion">
+    <label>Sistema de entrada:</label>
+    <div class="sistemas">
+      <label><input type="radio" name="sistema" value="10" checked> Decimal</label>
+      <label><input type="radio" name="sistema" value="2"> Binario</label>
+      <label><input type="radio" name="sistema" value="8"> Octal</label>
+      <label><input type="radio" name="sistema" value="16"> Hexadecimal</label>
+    </div>
+    <input type="text" id="entrada" placeholder="Escribe un número" oninput="convertir()">
+    <div class="error" id="error"></div>
+  </div>
+
+  <div class="seccion">
+    <label>Resultados:</label>
+    <table>
+      <tr>
+        <td>Decimal</td>
+        <td id="res-decimal">—</td>
+      </tr>
+      <tr>
+        <td>Binario</td>
+        <td id="res-binario">—</td>
+      </tr>
+      <tr>
+        <td>Octal</td>
+        <td id="res-octal">—</td>
+      </tr>
+      <tr>
+        <td>Hexadecimal</td>
+        <td id="res-hexadecimal">—</td>
+      </tr>
+    </table>
+  </div>
+
+  <script>
+    function convertir() {
+      var valor = document.getElementById("entrada").value.trim();
+      var base = parseInt(document.querySelector('input[name="sistema"]:checked').value);
+      var errorDiv = document.getElementById("error");
+
+      if (valor === "") {
+        limpiar();
+        errorDiv.textContent = "";
+        return;
+      }
+
+      var numero = parseInt(valor, base);
+
+      if (isNaN(numero) || numero < 0) {
+        errorDiv.textContent = "Número inválido para el sistema seleccionado.";
+        limpiar();
+        return;
+      }
+
+      errorDiv.textContent = "";
+
+      document.getElementById("res-decimal").textContent     = numero.toString(10);
+      document.getElementById("res-binario").textContent     = numero.toString(2);
+      document.getElementById("res-octal").textContent       = numero.toString(8);
+      document.getElementById("res-hexadecimal").textContent = numero.toString(16).toUpperCase();
+    }
+
+    function limpiar() {
+      document.getElementById("res-decimal").textContent     = "—";
+      document.getElementById("res-binario").textContent     = "—";
+      document.getElementById("res-octal").textContent       = "—";
+      document.getElementById("res-hexadecimal").textContent = "—";
+    }
+
+    document.querySelectorAll('input[name="sistema"]').forEach(function(radio) {
+      radio.addEventListener("change", function() {
+        document.getElementById("entrada").value = "";
+        limpiar();
+        document.getElementById("error").textContent = "";
+      });
+    });
+  </script>
+
+</body>
+</html>
